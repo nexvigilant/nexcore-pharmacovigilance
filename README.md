@@ -1,43 +1,40 @@
 # nexcore-pharmacovigilance
 
-A comprehensive, WHO-grounded pharmacovigilance taxonomy encoded as typed Rust. This crate provides the formal semantic framework for the entire NexVigilant platform, classifying 120+ concepts across the four pillars of pharmacovigilance: Detection, Assessment, Understanding, and Prevention.
+Part of the [NexVigilant](https://nexvigilant.com) pharmacovigilance platform.
 
-## Intent
-To provide a stable, formal ontology for drug safety operations. It bridges the WHO definitions of pharmacovigilance with the Lex Primitiva symbolic foundation, enabling agents to reason about safety concepts across different levels of linguistic and mathematical complexity.
+## About NexVigilant
 
-## T1 Grounding (Lex Primitiva)
-Dominant Primitives:
-- **κ (Comparison)**: The signature primitive for PV. It dominates the taxonomy, reflecting that PV is fundamentally about *systematic comparison* (observed vs. expected).
-- **μ (Mapping)**: Used for mapping raw data to taxonomy concepts and clinical observations to regulatory categories.
-- **σ (Sequence)**: Manages the temporal ordering of events and the progression through the WHO verbs (Detection → Assessment → Understanding → Prevention).
-- **ς (State)**: Represents the state of safety knowledge at any given point in the lifecycle.
+NexVigilant makes pharmacovigilance accessible. We build open computation tools for drug safety signal detection, causality assessment, and regulatory intelligence — because patient safety knowledge should be available to everyone willing to learn.
 
-## WHO Pillar Complexity (Chomsky Hierarchy)
-| WHO Pillar | Chomsky Level | Automaton | Complexity |
-| :--- | :--- | :--- | :--- |
-| **Detection** | Type-3 | Finite Automaton | O(N) linear scan |
-| **Assessment** | Type-2 | Pushdown Automaton | Context-free |
-| **Understanding**| Type-1 | Linear Bounded | Context-sensitive |
-| **Prevention** | Type-0 | Turing Machine | Unrestricted |
+**Live tools:** [mcp.nexvigilant.com](https://mcp.nexvigilant.com) — 193 MCP tools for AI-powered pharmacovigilance, free to connect.
 
-## Core Components
-- **Taxonomy**: A 4-tier hierarchy (T1 to T3) covering 120+ safety concepts.
-- **TransferConfidence**: Metrics for predicting how well safety logic transfers to clinical, epidemiological, or regulatory domains.
-- **ChomskyAnalyzer**: Classifies the computational complexity of different PV subsystems.
+## Installation
 
-## SOPs for Use
-### Querying the Taxonomy
-```rust
-use nexcore_pharmacovigilance::taxonomy_summary;
-let summary = taxonomy_summary();
-println!("Total T3 Concepts: {}", summary.t3);
+```toml
+[dependencies]
+nexcore-pharmacovigilance = { git = "https://github.com/nexvigilant/nexcore-pharmacovigilance" }
 ```
 
-### Checking Transfer Confidence
-```rust
-use nexcore_pharmacovigilance::transfer::{lookup_transfer, TransferDomain};
-let confidence = lookup_transfer(TransferDomain::ClinicalTrials);
-```
+> **Note:** This crate was developed as part of the [nexcore](https://github.com/nexvigilant) workspace. Some dependencies may reference workspace-level configuration. See individual `Cargo.toml` for details.
 
 ## License
-Proprietary. Copyright (c) 2026 NexVigilant LLC. All Rights Reserved.
+
+**Personal, non-commercial use only.** See [LICENSE](LICENSE) for full terms.
+
+Organizations of any kind must have explicit written permission for use.
+Contact [matthew@nexvigilant.com](mailto:matthew@nexvigilant.com) for licensing.
+
+## Contributing
+
+Contributions are welcome under the following terms:
+
+1. **Fork & PR.** Fork this repository, make your changes, and submit a pull request.
+2. **CLA.** By submitting a pull request, you agree that your contributions become the property of NexVigilant LLC under the same license terms.
+3. **Code quality.** All Rust code must pass `cargo clippy -- -D warnings` and `cargo fmt --check`.
+4. **Tests.** New functionality should include tests. Run `cargo test --lib` before submitting.
+
+For questions or discussion, open an issue or reach out at [matthew@nexvigilant.com](mailto:matthew@nexvigilant.com).
+
+---
+
+Built by [NexVigilant LLC](https://nexvigilant.com) — Pharmacovigilance for NexVigilants.
